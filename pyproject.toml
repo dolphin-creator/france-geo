@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "france-geo"
+version = "0.3.0"
+description = "Données géographiques françaises locales — autocomplete villes, calcul de distances, zéro dépendance externe"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Jonathan Boisson", email = "jonathan@jboconcept.fr"}
+]
+keywords = ["france", "villes", "geo", "autocomplete", "distance", "csv", "sqlite"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+
+[project.scripts]
+france-geo = "france_geo.__main__:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "black", "ruff"]
+
+[tool.setuptools.packages.find]
+include = ["france_geo*"]
+
+[tool.setuptools.package-data]
+france_geo = ["data/*.gz"]
